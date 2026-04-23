@@ -1,0 +1,28 @@
+name: Linux Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            gfortran \
+            libgl1-mesa-dev \
+            libglfw3-dev \
+            libpng-dev \
+            pkg-config
+
+      - name: Build
+        run: ./build.sh
+
